@@ -4,11 +4,15 @@
 
 import logoImg from './assets/logo.jpeg';
 import heroImg from './assets/hero.png';
-import hairImg from './assets/generated/hair-styling.webp';
-import treatmentImg from './assets/generated/hair-treatment.webp';
-import skinImg from './assets/generated/facial-care.webp';
-import makeupImg from './assets/generated/party-makeup.webp';
-import bridalImg from './assets/generated/bridal-makeup.webp';
+import hairSpaImg from './assets/generated/hair-spa-v2.webp';
+import hairColourImg from './assets/generated/hair-colour-v2.webp';
+import hairRegrowthImg from './assets/generated/hair-regrowth-v2.webp';
+import keratinImg from './assets/generated/keratin-treatment-v2.webp';
+import facialImg from './assets/generated/facial-v2.webp';
+import skinCleanupImg from './assets/generated/skin-cleanup-v2.webp';
+import partyMakeupImg from './assets/generated/party-makeup-v2.webp';
+import bridalMakeupImg from './assets/generated/bridal-makeup-v2.webp';
+import bridalPackageImg from './assets/generated/bridal-package-v2.webp';
 
 export interface Service {
   id: string;
@@ -94,7 +98,7 @@ export const config = {
       category: 'Hair',
       name: 'Hair Spa',
       description: 'Deep nourishing treatment that repairs, conditions and adds brilliant shine to your hair.',
-      image: hairImg,
+      image: hairSpaImg,
       startingPrice: null,
       duration: null,
       suitableFor: 'All hair types',
@@ -106,7 +110,7 @@ export const config = {
       category: 'Hair',
       name: 'Hair Colour',
       description: 'Professional hair colouring — from natural shades to bold transformations.',
-      image: hairImg,
+      image: hairColourImg,
       startingPrice: null,
       duration: null,
       suitableFor: 'All hair types',
@@ -118,7 +122,7 @@ export const config = {
       category: 'Treatments',
       name: 'Hair Regrowth Treatment',
       description: 'Specialised treatment that targets hair fall and thinning for healthier, fuller hair.',
-      image: treatmentImg,
+      image: hairRegrowthImg,
       startingPrice: null,
       duration: null,
       suitableFor: 'Hair fall concerns',
@@ -131,7 +135,7 @@ export const config = {
       category: 'Treatments',
       name: 'Keratin Treatment',
       description: 'Smooths, de-frizzes and strengthens hair for weeks of effortless styling.',
-      image: treatmentImg,
+      image: keratinImg,
       startingPrice: null,
       duration: null,
       suitableFor: 'Frizzy or damaged hair',
@@ -143,7 +147,7 @@ export const config = {
       category: 'Skin & Facials',
       name: 'Facial',
       description: 'Rejuvenating skin treatment for glow, hydration and radiance.',
-      image: skinImg,
+      image: facialImg,
       startingPrice: null,
       duration: null,
       suitableFor: 'All skin types',
@@ -155,7 +159,7 @@ export const config = {
       category: 'Skin & Facials',
       name: 'Skin Cleanup',
       description: 'Quick and effective cleansing treatment to clear pores and refresh skin.',
-      image: skinImg,
+      image: skinCleanupImg,
       startingPrice: null,
       duration: null,
       suitableFor: 'All skin types',
@@ -167,7 +171,7 @@ export const config = {
       category: 'Makeup',
       name: 'Party Makeup',
       description: 'Glamorous makeup for parties, events and special occasions.',
-      image: makeupImg,
+      image: partyMakeupImg,
       startingPrice: null,
       duration: null,
       suitableFor: 'All occasions',
@@ -179,7 +183,7 @@ export const config = {
       category: 'Bridal',
       name: 'Bridal Makeup',
       description: 'Complete bridal look crafted for your most important day.',
-      image: bridalImg,
+      image: bridalMakeupImg,
       startingPrice: null,
       duration: null,
       suitableFor: 'Brides',
@@ -191,7 +195,7 @@ export const config = {
       category: 'Bridal',
       name: 'Bridal Package',
       description: 'All-inclusive bridal package covering hair, makeup, skin prep and more.',
-      image: bridalImg,
+      image: bridalPackageImg,
       startingPrice: null,
       duration: null,
       suitableFor: 'Brides & bridal parties',

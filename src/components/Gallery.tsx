@@ -1,12 +1,15 @@
-import { config } from "../config";
+import hairGalleryImg from "../assets/generated/hair-styling.webp";
+import treatmentGalleryImg from "../assets/generated/hair-treatment.webp";
+import facialGalleryImg from "../assets/generated/facial-care.webp";
+import bridalGalleryImg from "../assets/generated/bridal-makeup.webp";
 
 export default function Gallery() {
   const galleryItems = [
-    { label: "Hair artistry", image: config.services.find((service) => service.id === "hair-colour")?.image },
-    { label: "Skin rituals", image: config.services.find((service) => service.id === "facial")?.image },
-    { label: "Makeup moments", image: config.services.find((service) => service.id === "party-makeup")?.image },
-    { label: "Bridal beauty", image: config.services.find((service) => service.id === "bridal-makeup")?.image },
-  ].filter((item): item is { label: string; image: string } => Boolean(item.image));
+    { label: "Hair artistry", image: hairGalleryImg },
+    { label: "Treatment rituals", image: treatmentGalleryImg },
+    { label: "Skin rituals", image: facialGalleryImg },
+    { label: "Bridal beauty", image: bridalGalleryImg },
+  ];
 
   return (
     <section id="gallery" className="bg-[#2c211c] px-6 py-24 text-white lg:px-16">
