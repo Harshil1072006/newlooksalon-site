@@ -1,78 +1,37 @@
-import textureBg from "@/imports/LandingPage/43ea96a5ec62bb14cf7ef726d48cca0c6edb5fff.png";
-import barberImg from "@/imports/LandingPage/46fe9c0a350ac22f0aefa37429c9a5a5efe9457f.png";
 import { config } from "../config";
 import { openWhatsApp } from "../utils";
 
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="relative w-full min-h-screen overflow-hidden bg-black"
-    >
-      {/* Grunge texture overlay */}
-      <div className="absolute inset-0 pointer-events-none">
-        <img
-          src={textureBg}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
-        />
-      </div>
+    <section id="home" className="relative min-h-[720px] overflow-hidden bg-[#211815] text-white md:min-h-screen">
+      <img src={config.heroImage} alt="Inside New Look Salon in Anand" className="absolute inset-0 h-full w-full object-cover object-center" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(30,21,17,0.96)_0%,rgba(30,21,17,0.78)_42%,rgba(30,21,17,0.16)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(30,21,17,0.75)_0%,transparent_40%)]" />
 
-      {/* Barber image — right side */}
-      <div className="absolute right-0 bottom-0 top-0 w-[55%] md:w-[52%] pointer-events-none hidden md:block">
-        <img
-          src={config.heroImage}
-          alt="Professional barber styling hair"
-          className="absolute inset-0 w-full h-full object-cover object-left"
-        />
-        {/* Fade to black on the left edge */}
-        <div className="absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-black to-transparent" />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-16 pt-[160px] pb-[100px] min-h-screen flex flex-col justify-center">
-        <div className="max-w-[480px]">
-          {/* Welcome label */}
-          <p className="font-['Jost',sans-serif] font-normal text-[#fbb034] text-[16px] mb-5 tracking-wide">
-            Welcome To {config.name}
-          </p>
-
-          {/* Main heading */}
-          <h1 className="font-['Poppins',sans-serif] font-bold text-white text-[42px] md:text-[52px] leading-[1.05] mb-6">
-            {config.tagline}
+      <div className="relative z-10 mx-auto flex min-h-[720px] max-w-[1280px] items-end px-6 pb-20 pt-36 md:min-h-screen md:items-center md:px-16 md:pb-24">
+        <div className="max-w-[610px]">
+          <div className="mb-6 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#f2c39b]">
+            <span>Women’s salon</span><span className="h-1 w-1 rounded-full bg-[#d9945f]" /><span>Anand, Gujarat</span>
+          </div>
+          <h1 className="display-heading max-w-[680px] text-6xl leading-[0.9] tracking-[-0.04em] md:text-8xl">
+            Your look,<br /><span className="text-[#e7a875]">beautifully</span> considered.
           </h1>
-
-          {/* Description */}
-          <p className="font-['Poppins',sans-serif] font-normal text-[#9a9a9a] text-[18px] md:text-[20px] leading-[1.55] mb-10 max-w-[380px]">
-            {config.description}
+          <p className="mt-7 max-w-[470px] text-base leading-7 text-white/75 md:text-lg">
+            Hair, skin, makeup and bridal services shaped around you — with the warmth of a salon that knows your name.
           </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap gap-4">
-            <button
-              onClick={() => openWhatsApp()}
-              className="inline-block bg-[#fbb034] hover:bg-[#ffd600] transition-colors duration-200 px-[53px] py-[18px] font-['Poppins',sans-serif] font-bold text-[15px] text-black"
-            >
-              Book Now
+          <div className="mt-9 flex flex-wrap gap-3">
+            <button onClick={() => openWhatsApp()} className="rounded-full bg-[#d9945f] px-7 py-4 text-sm font-bold text-[#211815] transition hover:bg-[#f0b98c]">
+              Book an appointment
             </button>
-            <a
-              href="#services"
-              className="inline-block border border-white hover:border-[#fbb034] hover:text-[#fbb034] transition-colors duration-200 px-[53px] py-[18px] font-['Poppins',sans-serif] font-bold text-[15px] text-white"
-            >
-              All Services
+            <a href="#services" className="rounded-full border border-white/45 px-7 py-4 text-sm font-bold text-white transition hover:border-white hover:bg-white/10">
+              Explore services
             </a>
           </div>
+          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/20 pt-5 text-sm text-white/70">
+            <span><strong className="text-white">14+</strong> years of experience</span>
+            <span><strong className="text-white">4.9★</strong> Google rating</span>
+          </div>
         </div>
-      </div>
-
-      {/* Mobile barber image */}
-      <div className="md:hidden relative w-full h-[280px] mt-[-40px]">
-        <img
-          src={config.heroImage}
-          alt="Professional barber styling hair"
-          className="w-full h-full object-cover object-top"
-        />
-        <div className="absolute inset-y-0 left-0 right-0 top-0 h-16 bg-gradient-to-b from-black to-transparent" />
       </div>
     </section>
   );

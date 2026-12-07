@@ -1,43 +1,32 @@
-import textureBg from "@/imports/LandingPage/43ea96a5ec62bb14cf7ef726d48cca0c6edb5fff.png";
 import { config } from "../config";
 import { openWhatsApp, openCall } from "../utils";
 
 export default function CTA() {
   return (
-    <section className="relative bg-black py-24 px-6 lg:px-16 overflow-hidden">
-      {/* Texture overlay */}
-      <div className="absolute inset-0 pointer-events-none">
-        <img
-          src={textureBg}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover opacity-20"
-        />
-        <div className="absolute inset-0 bg-[#fbb034]/5" />
-      </div>
-
-      <div className="relative z-10 max-w-[1440px] mx-auto text-center">
-        <p className="font-['Jost',sans-serif] text-[#fbb034] text-[15px] font-medium tracking-widest uppercase mb-4">
-          Ready to Transform?
-        </p>
-        <h2 className="font-['Poppins',sans-serif] font-bold text-white text-[40px] md:text-[52px] leading-[1.1] mb-6 max-w-[640px] mx-auto">
-          Book Your Session at {config.name} Today
+    <section className="relative overflow-hidden bg-[#d9945f] px-6 py-24 text-[#211815] lg:px-16">
+      <div className="absolute -right-16 -top-24 h-72 w-72 rounded-full border-[42px] border-white/15" />
+      <div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full border-[50px] border-white/10" />
+      <div className="relative z-10 mx-auto max-w-[760px] text-center">
+        <p className="eyebrow text-[#211815]/65">Your next good hair day</p>
+        <h2 className="display-heading mx-auto mt-4 max-w-[680px] text-5xl leading-[0.92] md:text-7xl">
+          Make some time for yourself.
         </h2>
-        <p className="font-['Poppins',sans-serif] font-normal text-[#9a9a9a] text-[17px] leading-[1.7] mb-10 max-w-[500px] mx-auto">
-          Walk in looking good. Walk out looking exceptional. Our team is ready to give you the look you deserve.
+        <p className="mx-auto mt-6 max-w-[520px] text-base leading-7 text-[#211815]/70">
+          Tell us what you’re looking for and we’ll help you find the right service, timing and finish.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <button
             onClick={() => openWhatsApp()}
-            className="inline-block bg-[#fbb034] hover:bg-[#ffd600] transition-colors duration-200 px-[53px] py-[18px] font-['Poppins',sans-serif] font-bold text-[15px] text-black"
+            className="rounded-full bg-[#211815] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#4b3429]"
           >
-            Book Now
+            Start on WhatsApp
           </button>
           {config.phone && (
             <button
               onClick={() => openCall()}
-              className="inline-block border border-white/30 hover:border-[#fbb034] hover:text-[#fbb034] transition-colors duration-200 px-[53px] py-[18px] font-['Poppins',sans-serif] font-bold text-[15px] text-white"
+              className="rounded-full border border-[#211815]/40 px-7 py-4 text-sm font-bold text-[#211815] transition hover:border-[#211815] hover:bg-white/15"
             >
-              Call Us
+              Call {config.phone}
             </button>
           )}
         </div>

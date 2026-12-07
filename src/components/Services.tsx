@@ -14,67 +14,56 @@ export default function Services() {
   const [hovered, setHovered] = useState<string | null>(null);
 
   return (
-    <section id="services" className="bg-[#0a0a0a] py-24 px-6 lg:px-16">
-      <div className="max-w-[1440px] mx-auto">
+    <section id="services" className="bg-[#f4eee7] px-6 py-24 text-[#2c211c] lg:px-16">
+      <div className="mx-auto max-w-[1180px]">
         {/* Section header */}
         <div className="mb-16">
-          <p className="font-['Jost',sans-serif] text-[#fbb034] text-[15px] font-medium tracking-widest uppercase mb-4">
+          <p className="eyebrow text-[#b97845]">
             What We Offer
           </p>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <h2 className="font-['Poppins',sans-serif] font-bold text-white text-[38px] md:text-[46px] leading-[1.1] max-w-[480px]">
-              Our Premium Services
+          <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <h2 className="display-heading max-w-[530px] text-5xl leading-[0.95] md:text-6xl">
+              A considered menu of services.
             </h2>
             <button
               onClick={() => openWhatsApp()}
-              className="inline-block self-start md:self-auto bg-[#fbb034] hover:bg-[#ffd600] transition-colors duration-200 px-10 py-[16px] font-['Poppins',sans-serif] font-bold text-[15px] text-black shrink-0"
+              className="self-start rounded-full bg-[#2c211c] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#b97845] md:self-auto"
             >
-              Book Appointment
+              Ask about a service
             </button>
           </div>
         </div>
 
         {/* Services grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {config.services.map((service: Service) => (
             <div
               key={service.id}
               onClick={() => openWhatsApp(service.whatsappMsg)}
               onMouseEnter={() => setHovered(service.id)}
               onMouseLeave={() => setHovered(null)}
-              className={`group relative bg-[#0a0a0a] p-10 transition-colors duration-300 cursor-pointer ${
-                hovered === service.id ? "bg-[#111]" : ""
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") openWhatsApp(service.whatsappMsg); }}
+              className={`group relative overflow-hidden rounded-[1.35rem] bg-white shadow-[0_14px_40px_rgba(65,40,20,0.07)] transition duration-300 hover:-translate-y-1 ${
+                hovered === service.id ? "shadow-[0_20px_45px_rgba(65,40,20,0.14)]" : ""
               }`}
             >
-              {/* Amber left border on hover */}
-              <div
-                className={`absolute left-0 top-0 bottom-0 w-[3px] bg-[#fbb034] transition-opacity duration-300 ${
-                  hovered === service.id ? "opacity-100" : "opacity-0"
-                }`}
-              />
-
-              <div
-                className={`text-[32px] mb-6 transition-colors duration-300 ${
-                  hovered === service.id ? "text-[#fbb034]" : "text-white/30"
-                }`}
-              >
-                {categoryIcons[service.category] || "◈"}
+              <div className="relative h-56 overflow-hidden">
+                <img src={service.image} alt={`${service.name} at New Look Salon`} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2c211c]/65 via-transparent to-transparent" />
+                <span className="absolute bottom-4 left-5 rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#2c211c]">{service.category}</span>
               </div>
-
-              <h3 className="font-['Poppins',sans-serif] font-bold text-white text-[20px] mb-3">
-                {service.name}
-              </h3>
-              <p className="font-['Poppins',sans-serif] font-normal text-[#9a9a9a] text-[14px] leading-[1.7] mb-6">
-                {service.description}
-              </p>
-
-              <div className="flex items-center justify-between">
-                <span className="font-['Poppins',sans-serif] font-bold text-[#fbb034] text-[16px]">
-                  {service.startingPrice ? `from ${service.startingPrice}` : 'Book Now'}
-                </span>
-                <span className="font-['Jost',sans-serif] text-white/40 text-[13px]">
-                  {service.duration || 'Varies'}
-                </span>
+              <div className="p-6">
+                <div className="mb-3 flex items-start justify-between gap-4">
+                  <h3 className="text-xl font-bold text-[#2c211c]">{service.name}</h3>
+                  <span className="text-xl text-[#b97845]" aria-hidden="true">{categoryIcons[service.category] || "◈"}</span>
+                </div>
+                <p className="min-h-[72px] text-sm leading-6 text-[#6f625a]">{service.description}</p>
+                <div className="mt-5 flex items-center justify-between border-t border-[#2c211c]/10 pt-4">
+                  <span className="text-sm font-bold text-[#b97845]">{service.startingPrice ? `From ${service.startingPrice}` : "Enquire for pricing"}</span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#8f8177]">Book ↗</span>
+                </div>
               </div>
             </div>
           ))}

@@ -5,8 +5,9 @@ import logoImg from "../assets/logo.jpeg";
 
 const navLinks = [
   { label: "Home", href: "#home", active: true },
-  { label: "About Us", href: "#about" },
+  { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
+  { label: "Gallery", href: "#gallery" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -14,7 +15,7 @@ const navLinks = [
 function scrollToSection(id: string) {
   const el = document.getElementById(id);
   if (el) {
-    const headerHeight = 96;
+    const headerHeight = 88;
     const top = el.getBoundingClientRect().top + window.scrollY - headerHeight;
     window.scrollTo({ top, behavior: "smooth" });
   }
@@ -25,23 +26,24 @@ export default function Header() {
   const [activeLink, setActiveLink] = useState("Home");
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm border-b border-white/5">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-16 min-h-[96px] py-3 flex items-center justify-between">
+    <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-[#211815]/80 backdrop-blur-xl">
+      <div className="mx-auto flex min-h-[84px] max-w-[1280px] items-center justify-between px-6 py-3 lg:px-16">
         {/* Logo */}
         <a 
           href="#home" 
           onClick={(e) => { e.preventDefault(); scrollToSection("home"); setActiveLink("Home"); }}
-          className="flex items-center gap-3 shrink-0"
+          className="flex shrink-0 items-center gap-3"
         >
           <img
             src={logoImg}
             alt={config.name}
-            className="h-[60px] w-[60px] md:h-[72px] md:w-[72px] rounded-full object-cover shadow-md border border-[#fbb034]/30"
+            className="h-12 w-12 rounded-full border border-[#e7a875]/45 object-cover shadow-md md:h-14 md:w-14"
           />
+          <span className="hidden text-sm font-semibold tracking-[0.16em] text-white sm:block">NEW LOOK <span className="text-[#e7a875]">SALON</span></span>
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8 lg:gap-12">
+        <nav className="hidden items-center gap-7 md:flex lg:gap-9">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -51,8 +53,8 @@ export default function Header() {
                 setActiveLink(link.label);
                 scrollToSection(link.href.replace("#", ""));
               }}
-              className={`font-['Poppins',sans-serif] font-bold text-[15px] transition-colors duration-200 hover:text-[#fbb034] ${
-                activeLink === link.label ? "text-[#fbb034]" : "text-white"
+              className={`text-sm font-semibold transition-colors duration-200 hover:text-[#e7a875] ${
+                activeLink === link.label ? "text-[#e7a875]" : "text-white/80"
               }`}
             >
               {link.label}
@@ -63,14 +65,14 @@ export default function Header() {
         {/* Book Now Button */}
         <button
           onClick={() => openWhatsApp()}
-          className="hidden md:block bg-[#fbb034] hover:bg-[#ffd600] transition-colors duration-200 px-8 py-[14px] font-['Poppins',sans-serif] font-bold text-[15px] text-black whitespace-nowrap"
+          className="hidden rounded-full bg-[#d9945f] px-6 py-3 text-sm font-bold text-[#211815] transition hover:bg-[#f0b98c] md:block"
         >
           Book Now
         </button>
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden flex flex-col gap-[5px] p-2"
+          className="flex flex-col gap-[5px] p-2 md:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
@@ -82,7 +84,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden bg-black border-t border-white/10 px-6 py-6 flex flex-col gap-5">
+        <div className="flex flex-col gap-5 border-t border-white/10 bg-[#211815] px-6 py-6 md:hidden">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -96,8 +98,8 @@ export default function Header() {
                   scrollToSection(link.href.replace("#", ""));
                 }, 150);
               }}
-              className={`font-['Poppins',sans-serif] font-bold text-[15px] transition-colors duration-200 ${
-                activeLink === link.label ? "text-[#fbb034]" : "text-white"
+              className={`text-sm font-semibold transition-colors duration-200 ${
+                activeLink === link.label ? "text-[#e7a875]" : "text-white"
               }`}
             >
               {link.label}
@@ -105,7 +107,7 @@ export default function Header() {
           ))}
           <button
             onClick={() => { openWhatsApp(); setMenuOpen(false); }}
-            className="bg-[#fbb034] text-black font-['Poppins',sans-serif] font-bold text-[15px] px-8 py-[14px] text-center mt-2 w-full"
+            className="mt-2 w-full rounded-full bg-[#d9945f] px-8 py-3.5 text-center text-sm font-bold text-[#211815]"
           >
             Book Now
           </button>

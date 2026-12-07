@@ -1,39 +1,37 @@
 import { config } from "../config";
 
 export default function Gallery() {
-  if (!config.features.transformations || !config.transformations || config.transformations.length === 0) {
-    return null;
-  }
+  const galleryItems = [
+    { label: "Hair artistry", image: config.services.find((service) => service.id === "hair-colour")?.image },
+    { label: "Skin rituals", image: config.services.find((service) => service.id === "facial")?.image },
+    { label: "Makeup moments", image: config.services.find((service) => service.id === "party-makeup")?.image },
+    { label: "Bridal beauty", image: config.services.find((service) => service.id === "bridal-makeup")?.image },
+  ].filter((item): item is { label: string; image: string } => Boolean(item.image));
 
   return (
-    <section className="bg-[#0a0a0a] py-24 px-6 lg:px-16">
-      <div className="max-w-[1440px] mx-auto">
-        <div className="mb-12">
-          <p className="font-['Jost',sans-serif] text-[#fbb034] text-[15px] font-medium tracking-widest uppercase mb-4">
-            Our Work
+    <section id="gallery" className="bg-[#2c211c] px-6 py-24 text-white lg:px-16">
+      <div className="mx-auto max-w-[1180px]">
+        <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow text-[#e7a875]">The New Look feeling</p>
+            <h2 className="display-heading mt-4 max-w-[560px] text-5xl leading-[0.95] md:text-6xl">
+              Beauty, with room to breathe.
+            </h2>
+          </div>
+          <p className="max-w-[330px] text-sm leading-6 text-white/60">
+            A warm, considered space for the rituals that help you feel your best.
           </p>
-          <h2 className="font-['Poppins',sans-serif] font-bold text-white text-[38px] md:text-[46px] leading-[1.1]">
-            The {config.name} Gallery
-          </h2>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {config.transformations.map((image: any, i: number) => (
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {galleryItems.map((image, i) => (
             <div
-              key={i}
-              className="group relative overflow-hidden bg-zinc-900 aspect-[3/4] cursor-pointer"
+              key={image.label}
+              className={`group relative overflow-hidden rounded-[1.2rem] bg-[#3b2a22] ${i === 0 ? "aspect-square md:col-span-2 md:row-span-2" : "aspect-[3/4]"}`}
             >
-              <img
-                src={image.after || image.before}
-                alt={image.label}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                <span className="font-['Poppins',sans-serif] font-bold text-white text-[16px] border-b-2 border-[#fbb034] pb-1">
-                  {image.label}
-                </span>
-              </div>
+              <img src={image.image} alt={image.label} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#211815]/80 via-transparent to-transparent" />
+              <span className="absolute bottom-4 left-4 text-sm font-semibold text-white md:bottom-6 md:left-6">{image.label}</span>
             </div>
           ))}
         </div>

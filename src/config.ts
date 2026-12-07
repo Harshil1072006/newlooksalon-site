@@ -53,7 +53,7 @@ export const config = {
   timezone: 'Asia/Kolkata',
 
   // ─── EXTERNAL LINKS (only real verified URLs) ───────────────────────────────
-  websiteUrl: null as string | null,        // [PLACEHOLDER] real domain when purchased
+  websiteUrl: 'https://www.newlooksalon.site/',
   googleMapsUrl: 'https://maps.google.com/?q=New+Look+Salon+Anand+Gujarat',
   googleBusinessUrl: 'https://www.google.com/search?q=New+Look+Salon+Anand',
   googleReviewUrl: 'https://www.google.com/search?q=New+Look+Salon+Anand+Reviews', // Needs official Google Business link for direct popup
@@ -74,8 +74,8 @@ export const config = {
   // ─── BRANDING ──────────────────────────────────────────────────────────────
   logo: logoImg,
   heroImage: heroImg,
-  primaryColor: '#C8935A',
-  accentColor: '#2D2926',
+  primaryColor: '#D9945F',
+  accentColor: '#211815',
 
   // ─── TRUST STATS (verified) ────────────────────────────────────────────────
   stats: [

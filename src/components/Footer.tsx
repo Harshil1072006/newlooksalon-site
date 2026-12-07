@@ -2,22 +2,33 @@ import { config } from "../config";
 import { openInstagram, openFacebook } from "../utils";
 
 const footerLinks = {
-  Services: config.services.map(s => s.name).slice(0, 6), // Top 6 services
-  Company: ["About Us", "Our Team", "Careers", "Press"],
-  Support: ["Book Appointment", "FAQ", "Pricing", "Contact"],
+  Explore: ["About Us", "Services", "Gallery", "FAQ"],
+  Connect: ["Book Appointment", "Directions", "Instagram", "Call us"],
+};
+
+const linkTargets: Record<string, string> = {
+  "About Us": "#about",
+  Services: "#services",
+  Gallery: "#gallery",
+  FAQ: "#faq",
+  "Book Appointment": "#contact",
+  Directions: config.googleMapsUrl || "#contact",
+  Instagram: config.instagramUrl || "#",
+  "Call us": `tel:${config.phone?.replace(/\s/g, "") || ""}`,
 };
 
 export default function Footer() {
   return (
-    <footer className="bg-black border-t border-white/10 pt-16 pb-8 px-6 lg:px-16">
-      <div className="max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
+    <footer className="border-t border-white/10 bg-[#211815] px-6 pb-8 pt-16 text-white lg:px-16">
+      <div className="mx-auto max-w-[1180px]">
+        <div className="mb-14 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr]">
           {/* Brand */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-5">
-              <span className="font-['Poppins',sans-serif] font-bold text-white text-[20px]">{config.name}</span>
+          <div>
+            <div className="mb-5 flex items-center gap-3">
+              <img src={config.logo} alt="" className="h-12 w-12 rounded-full border border-[#e7a875]/40 object-cover" />
+              <span className="text-sm font-semibold tracking-[0.16em]">NEW LOOK <span className="text-[#e7a875]">SALON</span></span>
             </div>
-            <p className="font-['Poppins',sans-serif] text-[#9a9a9a] text-[14px] leading-[1.8] max-w-[280px] mb-6">
+            <p className="mb-6 max-w-[320px] text-sm leading-7 text-white/55">
               {config.description}
             </p>
             <div className="flex gap-3">
@@ -25,7 +36,7 @@ export default function Footer() {
                 <button
                   onClick={() => openInstagram()}
                   aria-label="Visit our Instagram profile"
-                  className="w-9 h-9 border border-white/15 hover:border-[#fbb034] hover:text-[#fbb034] flex items-center justify-center font-['Poppins',sans-serif] font-bold text-[11px] text-white/50 transition-colors duration-200 bg-transparent cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center border border-white/15 bg-transparent text-[11px] font-bold text-white/50 transition-colors duration-200 hover:border-[#e7a875] hover:text-[#e7a875]"
                 >
                   IG
                 </button>
@@ -34,7 +45,7 @@ export default function Footer() {
                 <button
                   onClick={() => openFacebook()}
                   aria-label="Visit our Facebook page"
-                  className="w-9 h-9 border border-white/15 hover:border-[#fbb034] hover:text-[#fbb034] flex items-center justify-center font-['Poppins',sans-serif] font-bold text-[11px] text-white/50 transition-colors duration-200 bg-transparent cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center border border-white/15 bg-transparent text-[11px] font-bold text-white/50 transition-colors duration-200 hover:border-[#e7a875] hover:text-[#e7a875]"
                 >
                   FB
                 </button>
@@ -52,8 +63,10 @@ export default function Footer() {
                 {links.map((link) => (
                   <li key={link}>
                     <a
-                      href="#"
-                      className="font-['Poppins',sans-serif] text-[#9a9a9a] hover:text-[#fbb034] text-[14px] transition-colors duration-200"
+                      href={linkTargets[link] || "#"}
+                      target={linkTargets[link]?.startsWith("http") ? "_blank" : undefined}
+                      rel={linkTargets[link]?.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="text-sm text-white/55 transition-colors duration-200 hover:text-[#e7a875]"
                     >
                       {link}
                     </a>
@@ -65,18 +78,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/10 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-['Poppins',sans-serif] text-[#9a9a9a] text-[13px]">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-center sm:flex-row sm:text-left">
+          <p className="text-xs text-white/40">
             © {new Date().getFullYear()} {config.name}. All rights reserved.
           </p>
-          <div className="flex gap-6">
-            <a href="#" className="font-['Poppins',sans-serif] text-[#9a9a9a] hover:text-white text-[13px] transition-colors duration-200">
-              Privacy Policy
-            </a>
-            <a href="#" className="font-['Poppins',sans-serif] text-[#9a9a9a] hover:text-white text-[13px] transition-colors duration-200">
-              Terms of Service
-            </a>
-          </div>
+          <p className="text-xs text-white/40">Made for feeling good in your own skin.</p>
         </div>
       </div>
     </footer>

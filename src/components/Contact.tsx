@@ -42,22 +42,20 @@ Please confirm availability.`;
   const openHours = config.openingHours.filter(h => h.open);
 
   return (
-    <section id="contact" className="bg-[#0a0a0a] py-24 px-6 lg:px-16">
-      <div className="max-w-[1440px] mx-auto">
+    <section id="contact" className="bg-[#211815] px-6 py-24 text-white lg:px-16">
+      <div className="mx-auto max-w-[1180px]">
         <div className="mb-14">
-          <p className="font-['Jost',sans-serif] text-[#fbb034] text-[15px] font-medium tracking-widest uppercase mb-4">
-            Get In Touch
-          </p>
-          <h2 className="font-['Poppins',sans-serif] font-bold text-white text-[38px] md:text-[46px] leading-[1.1]">
-            Book Your Appointment
+          <p className="eyebrow text-[#e7a875]">Get in touch</p>
+          <h2 className="display-heading mt-4 max-w-[560px] text-5xl leading-[0.95] md:text-6xl">
+            Let’s plan your next visit.
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Form */}
           <div>
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <input
                   type="text"
                   name="name"
@@ -65,7 +63,7 @@ Please confirm availability.`;
                   value={form.name}
                   onChange={handleChange}
                   required
-                  className="bg-black border border-white/15 focus:border-[#fbb034] outline-none px-5 py-4 font-['Poppins',sans-serif] text-white text-[14px] placeholder:text-white/30 transition-colors duration-200"
+                  className="rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-sm text-white outline-none transition-colors duration-200 placeholder:text-white/35 focus:border-[#e7a875]"
                 />
                 <input
                   type="email"
@@ -73,10 +71,10 @@ Please confirm availability.`;
                   placeholder="Email Address"
                   value={form.email}
                   onChange={handleChange}
-                  className="bg-black border border-white/15 focus:border-[#fbb034] outline-none px-5 py-4 font-['Poppins',sans-serif] text-white text-[14px] placeholder:text-white/30 transition-colors duration-200"
+                  className="rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-sm text-white outline-none transition-colors duration-200 placeholder:text-white/35 focus:border-[#e7a875]"
                 />
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <input
                   type="tel"
                   name="phone"
@@ -84,14 +82,14 @@ Please confirm availability.`;
                   value={form.phone}
                   onChange={handleChange}
                   required
-                  className="bg-black border border-white/15 focus:border-[#fbb034] outline-none px-5 py-4 font-['Poppins',sans-serif] text-white text-[14px] placeholder:text-white/30 transition-colors duration-200"
+                  className="rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-sm text-white outline-none transition-colors duration-200 placeholder:text-white/35 focus:border-[#e7a875]"
                 />
                 <select
                   name="service"
                   value={form.service}
                   onChange={handleChange}
                   required
-                  className="bg-black border border-white/15 focus:border-[#fbb034] outline-none px-5 py-4 font-['Poppins',sans-serif] text-[14px] placeholder:text-white/30 transition-colors duration-200 appearance-none cursor-pointer"
+                  className="cursor-pointer appearance-none rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-sm text-white outline-none transition-colors duration-200 placeholder:text-white/35 focus:border-[#e7a875]"
                   style={{ color: form.service ? "#fff" : "rgba(255,255,255,0.3)" }}
                 >
                   <option value="" disabled>Select a Service</option>
@@ -100,14 +98,14 @@ Please confirm availability.`;
                   ))}
                 </select>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <input
                   type="date"
                   name="date"
                   value={form.date}
                   onChange={handleChange}
                   required
-                  className="bg-black border border-white/15 focus:border-[#fbb034] outline-none px-5 py-4 font-['Poppins',sans-serif] text-white text-[14px] placeholder:text-white/30 transition-colors duration-200"
+                  className="rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-sm text-white outline-none transition-colors duration-200 placeholder:text-white/35 focus:border-[#e7a875]"
                   style={{ color: form.date ? "#fff" : "rgba(255,255,255,0.3)" }}
                 />
                 <input
@@ -116,7 +114,7 @@ Please confirm availability.`;
                   value={form.time}
                   onChange={handleChange}
                   required
-                  className="bg-black border border-white/15 focus:border-[#fbb034] outline-none px-5 py-4 font-['Poppins',sans-serif] text-white text-[14px] placeholder:text-white/30 transition-colors duration-200"
+                  className="rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-sm text-white outline-none transition-colors duration-200 placeholder:text-white/35 focus:border-[#e7a875]"
                   style={{ color: form.time ? "#fff" : "rgba(255,255,255,0.3)" }}
                 />
               </div>
@@ -126,11 +124,11 @@ Please confirm availability.`;
                 rows={4}
                 value={form.message}
                 onChange={handleChange}
-                className="bg-black border border-white/15 focus:border-[#fbb034] outline-none px-5 py-4 font-['Poppins',sans-serif] text-white text-[14px] placeholder:text-white/30 transition-colors duration-200 resize-none"
+                className="resize-none rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-sm text-white outline-none transition-colors duration-200 placeholder:text-white/35 focus:border-[#e7a875]"
               />
               <button
                 type="submit"
-                className="bg-[#fbb034] hover:bg-[#ffd600] transition-colors duration-200 py-[18px] px-10 font-['Poppins',sans-serif] font-bold text-[15px] text-black self-start"
+                className="self-start rounded-full bg-[#d9945f] px-7 py-4 text-sm font-bold text-[#211815] transition hover:bg-[#f0b98c]"
               >
                 Send Request via WhatsApp
               </button>
@@ -139,18 +137,18 @@ Please confirm availability.`;
 
           {/* Info */}
           <div className="flex flex-col gap-10">
-            {config.address && (
+            {(config.address || config.city) && (
               <div>
-                <h3 className="font-['Poppins',sans-serif] font-bold text-white text-[18px] mb-4 pb-3 border-b border-white/10">
+                <h3 className="mb-4 border-b border-white/10 pb-3 text-lg font-bold">
                   Location
                 </h3>
-                <p className="font-['Poppins',sans-serif] text-[#9a9a9a] text-[15px] leading-[1.8] whitespace-pre-wrap">
-                  {config.address}<br />
+                <p className="text-base leading-7 text-white/55">
+                  {config.address && <>{config.address}<br /></>}
                   {config.city}, {config.state} {config.pincode || ''}
                 </p>
                 {config.googleMapsUrl && (
-                  <a href={config.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-[#fbb034] hover:underline text-[14px]">
-                    Get Directions
+                  <a href={config.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-[#e7a875] hover:underline">
+                    Open in Maps ↗
                   </a>
                 )}
               </div>
@@ -158,14 +156,14 @@ Please confirm availability.`;
 
             {openHours.length > 0 && (
               <div>
-                <h3 className="font-['Poppins',sans-serif] font-bold text-white text-[18px] mb-4 pb-3 border-b border-white/10">
+                <h3 className="mb-4 border-b border-white/10 pb-3 text-lg font-bold">
                   Opening Hours
                 </h3>
                 <div className="flex flex-col gap-3">
                   {openHours.map((h) => (
                     <div key={h.day} className="flex justify-between">
-                      <span className="font-['Poppins',sans-serif] text-[#9a9a9a] text-[14px]">{h.label}</span>
-                      <span className="font-['Poppins',sans-serif] font-bold text-white text-[14px]">{h.open} – {h.close}</span>
+                      <span className="text-sm text-white/55">{h.label}</span>
+                      <span className="text-sm font-bold text-white">{h.open} – {h.close}</span>
                     </div>
                   ))}
                 </div>
@@ -174,17 +172,17 @@ Please confirm availability.`;
 
             {(config.phone || config.email) && (
               <div>
-                <h3 className="font-['Poppins',sans-serif] font-bold text-white text-[18px] mb-4 pb-3 border-b border-white/10">
+                <h3 className="mb-4 border-b border-white/10 pb-3 text-lg font-bold">
                   Contact
                 </h3>
                 <div className="flex flex-col gap-2">
                   {config.phone && (
-                    <a href={`tel:${config.phone.replace(/\s/g, '')}`} className="font-['Poppins',sans-serif] text-[#9a9a9a] hover:text-[#fbb034] text-[15px] transition-colors duration-200">
+                    <a href={`tel:${config.phone.replace(/\s/g, '')}`} className="text-base text-white/55 transition-colors duration-200 hover:text-[#e7a875]">
                       {config.phone}
                     </a>
                   )}
                   {config.email && (
-                    <a href={`mailto:${config.email}`} className="font-['Poppins',sans-serif] text-[#9a9a9a] hover:text-[#fbb034] text-[15px] transition-colors duration-200">
+                    <a href={`mailto:${config.email}`} className="text-base text-white/55 transition-colors duration-200 hover:text-[#e7a875]">
                       {config.email}
                     </a>
                   )}
