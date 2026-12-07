@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { config, Service } from "../config";
-import { openWhatsApp } from "../utils";
+import { openBooking, openWhatsApp } from "../utils";
 
 const categoryIcons: Record<string, string> = {
   "Hair": "✂",
@@ -39,12 +39,12 @@ export default function Services() {
           {config.services.map((service: Service) => (
             <div
               key={service.id}
-              onClick={() => openWhatsApp(service.whatsappMsg)}
+              onClick={() => openBooking(service.name)}
               onMouseEnter={() => setHovered(service.id)}
               onMouseLeave={() => setHovered(null)}
               role="button"
               tabIndex={0}
-              onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") openWhatsApp(service.whatsappMsg); }}
+              onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") openBooking(service.name); }}
               className={`group relative overflow-hidden rounded-[1.35rem] bg-white shadow-[0_14px_40px_rgba(65,40,20,0.07)] transition duration-300 hover:-translate-y-1 ${
                 hovered === service.id ? "shadow-[0_20px_45px_rgba(65,40,20,0.14)]" : ""
               }`}

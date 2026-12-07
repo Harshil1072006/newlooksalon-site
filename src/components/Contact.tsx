@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { config } from "../config";
-import { openWhatsApp } from "../utils";
+import { buildBookingMessage, openWhatsApp } from "../utils";
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -21,22 +21,15 @@ export default function Contact() {
     e.preventDefault();
     const serviceName = config.services.find(s => s.id === form.service)?.name || form.service;
     
-    const msg = `Hi New Look Salon,
-I would like to book an appointment.
-
-Service: ${serviceName || 'General'}
-Preferred Date: ${form.date || 'Flexible'}
-Preferred Time: ${form.time || 'Flexible'}
-
-Name: ${form.name}
-Phone: ${form.phone}
-Email: ${form.email}
-
-Notes: ${form.message}
-
-Please confirm availability.`;
-
-    openWhatsApp(msg);
+    openWhatsApp(buildBookingMessage({
+      serviceName: serviceName || undefined,
+      date: form.date,
+      time: form.time,
+      name: form.name,
+      phone: form.phone,
+      email: form.email,
+      notes: form.message,
+    }));
   };
 
   const openHours = config.openingHours.filter(h => h.open);

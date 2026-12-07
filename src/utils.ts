@@ -17,9 +17,37 @@ import {
 // Mobile  → whatsapp:// app deep link, falls back to wa.me
 // Desktop → web.whatsapp.com in new tab
 // ─────────────────────────────────────────────────────────────────────────────
+export type BookingMessageDetails = {
+  serviceName?: string;
+  name?: string;
+  phone?: string;
+  email?: string;
+  date?: string;
+  time?: string;
+  notes?: string;
+};
+
+export function buildBookingMessage(details: BookingMessageDetails = {}): string {
+  return `Hi New Look Salon 👋
+
+I’d like to book an appointment.
+
+Service: ${details.serviceName || "I’m not sure yet — please recommend"}
+Preferred date: ${details.date || "Flexible"}
+Preferred time: ${details.time || "Flexible"}
+
+Name: ${details.name || ""}
+Phone: ${details.phone || ""}
+Email: ${details.email || ""}
+
+Notes: ${details.notes || ""}
+
+Please share the available slots and confirm the price. Thank you!`;
+}
+
 export function buildWhatsAppLink(message?: string): string | null {
   if (!config.whatsappNumber) return null;
-  const encoded = encodeURIComponent(message || 'Hi New Look Salon, I want to book an appointment.');
+  const encoded = encodeURIComponent(message || buildBookingMessage());
   return `https://wa.me/${config.whatsappNumber}?text=${encoded}`;
 }
 
@@ -30,8 +58,12 @@ export function openWhatsApp(message?: string): void {
   }
   openWhatsAppSmart(
     config.whatsappNumber,
-    message || 'Hi New Look Salon, I want to book an appointment.'
+    message || buildBookingMessage()
   );
+}
+
+export function openBooking(serviceName?: string): void {
+  openWhatsApp(buildBookingMessage({ serviceName }));
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

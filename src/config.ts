@@ -4,11 +4,11 @@
 
 import logoImg from './assets/logo.jpeg';
 import heroImg from './assets/hero.png';
-import hairImg from './assets/services/hair.png';
-import treatmentImg from './assets/services/treatment.png';
-import skinImg from './assets/services/skin.png';
-import makeupImg from './assets/services/makeup.png';
-import bridalImg from './assets/services/bridal.png';
+import hairImg from './assets/generated/hair-styling.webp';
+import treatmentImg from './assets/generated/hair-treatment.webp';
+import skinImg from './assets/generated/facial-care.webp';
+import makeupImg from './assets/generated/party-makeup.webp';
+import bridalImg from './assets/generated/bridal-makeup.webp';
 
 export interface Service {
   id: string;
